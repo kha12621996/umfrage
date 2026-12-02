@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umfrageplanung Fach- und IT-Konzept</title>
+<style>
+/* VOICE work: internes Konzeptpapier der FI-SP, sachlich, entscheidungsorientiert
+   IDEA das FI-SP-Foliendokument: weißer Grund, Navy-Titel, roter Logo-Balken als einziges Signal
+   PICTURE der Ablauf einer Umfrage als Route über sechs Stationen auf einem Navy-Band
+   COLOUR Weiß / Navy #000046 / Rot #e22126 als Akzent, Grautöne aus dem FI-SP-Token-Set
+   TYPE Arial (FI-SP-Hausschrift) für Titel und Text
+   LAYOUT Header mit Logo, Titel quer, Route als volle Breite darunter; Telefon: Route senkrecht */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000046);--s1:light-dark(#f4f4f8,#14145a);--ink:light-dark(#000046,#ffffff);
+--mut:light-dark(#55595d,#c4c6d6);--line:light-dark(#d4d6d7,#3a3a7a);--red:light-dark(#e22126,#ff6b6f);
+--band:light-dark(#000046,#14145a);--ok:light-dark(#2e7d32,#7bd389);--warn:light-dark(#b26a00,#ffc766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:4px;height:40px;background:var(--red)}
+.logo span{display:block;font-size:17px;line-height:19px}
+.logo .a{color:var(--red)}.logo .b{color:var(--mut)}
+.app{font-size:14px;color:var(--mut);padding-left:24px;border-left:1px solid var(--line)}
+.meta{font-size:14px;color:var(--mut)}
+.hero{padding-block:clamp(28px,4vw,56px) 24px}
+.kicker{font-size:14px;color:var(--red);margin:0 0 4px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:30ch}
+.lead{font-size:20px;line-height:30px;max-width:62ch;margin:0}
+.route{background:var(--band);color:#fff;margin-top:32px}
+.route ol{list-style:none;margin:0 auto;max-width:1240px;padding:40px max(5vw,16px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.route li{position:relative;padding:0 12px 0 0}
+.route li::before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:#e22126}
+.route li:last-child::before{right:auto;width:28px}
+.route .dot{position:relative;display:block;width:29px;height:29px;border-radius:999px;background:#000046;border:3px solid #e22126;margin-bottom:16px}
+.route li.end .dot{background:#e22126}
+.route b{display:block;font-size:18px;line-height:24px;margin-bottom:4px}
+.route small{display:block;font-size:14px;line-height:20px;color:#c4c6d6}
+.route em{display:inline-block;font-style:normal;font-size:13px;border:1px solid #6a6aa0;padding:1px 8px;margin-top:8px;color:#fff}
+.toc{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.toc .wrap{display:flex;gap:4px 20px;overflow-x:auto;padding-block:10px;font-size:14px;white-space:nowrap}
+.toc a{text-decoration:none;padding:8px 0;display:inline-block}
+.toc .sep{color:var(--mut);padding:8px 0}
+@media(max-width:899px){.toc{position:static}}
+main section{padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.part{background:var(--s1);border-bottom:1px solid var(--line)}
+.part .wrap{padding-block:28px}
+.part p{margin:0;font-size:14px;color:var(--red)}
+.part h2{margin:4px 0 0;font-size:40px;line-height:46px}
+h2{font-size:28px;line-height:34px;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:26px;margin:28px 0 8px}
+p,ul,ol.txt{max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin:24px 0 0;padding:0;list-style:none;max-width:none}
+.facts li{border-top:3px solid var(--ink);padding-top:10px}
+.facts b{display:block;font-size:18px}
+.facts span{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink)}
+td.id{white-space:nowrap;font-weight:700}
+td.c{text-align:center;white-space:nowrap}
+.y{color:var(--ok);font-weight:700}.n{color:var(--mut)}.p{color:var(--warn);font-weight:700}
+code{font-family:Consolas,"Courier New",monospace;font-size:14px;background:var(--s1);padding:1px 4px;overflow-wrap:anywhere}
+pre{background:var(--s1);border-left:4px solid var(--ink);padding:16px;overflow-x:auto;font-size:14px;line-height:20px;margin:16px 0}
+pre code{background:none;padding:0}
+.copy{float:right;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Arial,sans-serif;cursor:pointer}
+figure{margin:20px 0 0}
+figure .scroll svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:70ch}
+svg text{font-family:Arial,Helvetica,sans-serif}
+.note{border-left:4px solid var(--red);padding:12px 16px;background:var(--s1);margin:16px 0;max-width:80ch}
+.note b{display:block}
+dl.gl{display:grid;grid-template-columns:minmax(10em,14em) minmax(0,1fr);gap:0;margin:16px 0 0}
+dl.gl dt,dl.gl dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+dl.gl dt{font-weight:700;padding-right:16px}
+dl.gl dd small{display:block;color:var(--mut);font-size:14px}
+@media(max-width:600px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border:0;padding-bottom:0}
+.route ol{grid-template-columns:minmax(0,1fr);gap:24px}
+.route li{padding:0 0 0 48px}.route li::before{top:0;bottom:-24px;left:13px;right:auto;width:3px;height:auto}
+.route li:last-child::before{display:none}.route .dot{position:absolute;left:0;top:0}
+table{font-size:13px}th,td{padding:6px 8px 6px 0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);flex:none;max-width:45%}
+.part h2{font-size:32px;line-height:36px}}
+footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+    <div class="logo"><i aria-hidden="true"></i><div><span class="a">finanz <b>informatik</b></span><span class="b"><b>solutions</b> plus</span></div></div>
+    <span class="app">Umfrageplanung</span>
+  </div>
+  <span class="meta">Entwurf 1.0 · Stand 02.12.2026 · intern</span>
+</div></header>
+
+<div class="wrap hero">
+  <p class="kicker">Fach- und IT-Konzept</p>
+  <h1>Umfrageplanung: Events intern abstimmen, per Link aus Teams</h1>
+  <p class="lead">Mitarbeitende der FISP legen eine Umfrage an, teilen den Umfragelink in Microsoft Teams und sehen das Zwischenergebnis live. Die Anwendung läuft als Claude-Artefakt in der FISP-Organisation. Teilnehmer melden sich mit ihrem bestehenden Claude-Zugang an, die Daten liegen in der Cloud-Dokumentablage des Artefakts statt in einer klassischen Datenbank.</p>
+  <ul class="facts">
+    <li><b>Einzel- oder Mehrfachauswahl</b><span>pro Umfrage festgelegt, Mehrfachauswahl ohne Obergrenze</span></li>
+    <li><b>Mit oder ohne Fälligkeitsdatum</b><span>Datum und Uhrzeit, deutsche Zeit; manuell beenden jederzeit</span></li>
+    <li><b>Offen oder verdeckt</b><span>offen zeigt Namen, verdeckt nur Summen; der Ersteller sieht immer alles</span></li>
+    <li><b>Kein eigener Server</b><span>Hosting, Login und Speicherung stellt die Claude-Plattform</span></li>
+  </ul>
+</div>
+
+<div class="route" role="img" aria-label="Ablauf einer Umfrage in sechs Stationen: anlegen, teilen, abstimmen, Zwischenergebnis, Ende, Ergebnis">
+  <ol>
+    <li><span class="dot"></span><b>Anlegen</b><small>Titel, Optionen, Auswahlmodus, Sichtbarkeit, Fälligkeitsdatum</small><em>Ersteller</em></li>
+    <li><span class="dot"></span><b>Teilen</b><small>Umfragelink kopieren und in Teams posten</small><em>Ersteller</em></li>
+    <li><span class="dot"></span><b>Abstimmen</b><small>Stimme abgeben, ändern oder zurückziehen</small><em>Teilnehmer</em></li>
+    <li><span class="dot"></span><b>Zwischenergebnis</b><small>live, je nach Sichtbarkeit mit oder ohne Namen</small><em>alle</em></li>
+    <li><span class="dot"></span><b>Ende</b><small>Fälligkeitsdatum erreicht oder manuell beendet</small><em>System / Ersteller</em></li>
+    <li class="end"><span class="dot"></span><b>Ergebnis</b><small>bleibt sichtbar; wieder öffnen oder löschen möglich</small><em>Ersteller</em></li>
+  </ol>
+</div>
+
+<nav class="toc" aria-label="Abschnitte"><div class="wrap">
+  <a href="#ziel">Ziel</a><a href="#rollen">Rollen</a><a href="#anforderungen">Anforderungen</a><a href="#regeln">Regeln</a><a href="#zustand">Zustand</a><a href="#sichtbarkeit">Sichtbarkeit</a><a href="#glossar">Glossar</a><a href="#abgrenzung">Abgrenzung</a>
+  <span class="sep" aria-hidden="true">|</span>
+  <a href="#architektur">Architektur</a><a href="#datenmodell">Datenmodell</a><a href="#zugriff">Zugriff</a><a href="#link">Umfragelink</a><a href="#logik">Logik</a><a href="#sicherheit">Sicherheit</a><a href="#grenzen">Grenzen</a><a href="#betrieb">Betrieb</a><a href="#test">Test</a><a href="#risiken">Risiken</a><a href="#roadmap">Roadmap</a>
+</div></nav>
+
+<main>
+
+<div class="part"><div class="wrap"><p>Teil A</p><h2>Fachkonzept</h2></div></div>
+
+<section id="ziel"><div class="wrap two">
+  <div>
+    <h2>Ziel: eine schlanke Alternative zu Moodle und dem Event-Checker</h2>
+    <p>Für die Planung interner Events (Termin der Weihnachtsfeier, Ort des Teamausflugs, Auswahl des Caterings) werden heute Moodle-Umfragen oder der Event-Checker der Sparkasse genutzt. Beide sind für eine kurze Abstimmung unter Kolleginnen und Kollegen zu schwerfällig.</p>
+    <p>Die Umfrageplanung reduziert das auf einen Kern: Umfrage anlegen, Link teilen, abstimmen, Ergebnis sehen.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Zielgruppe und Rahmen</h3>
+    <ul>
+      <li>Alle Mitarbeitenden der FISP mit Claude-Zugang in der FISP-Organisation.</li>
+      <li>Geteilt wird über Microsoft Teams (Chat, Kanal) oder jeden anderen Weg, der einen Link transportiert.</li>
+      <li>Oberfläche nur auf Deutsch, helles FI-SP-Design.</li>
+      <li>Nicht vorgesehen für vertrauliche oder personalrelevante Abfragen (siehe <a href="#sicherheit">Sicherheit</a>).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="rollen"><div class="wrap">
+  <h2>Rollen: Teilnehmer und Ersteller sind dieselben Menschen</h2>
+  <p>Jeder Teilnehmer kann eigene Umfragen anlegen und wird dadurch deren Ersteller. Pro Umfrage gibt es genau einen Ersteller, der auch selbst abstimmen darf. Der Betreiber ist die Person, der das Artefakt gehört. Er ist keine fachliche Rolle, hat aber technisch Zugriff auf alles.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Recht</th><th>Teilnehmer</th><th>Ersteller (eigene Umfrage)</th><th>Betreiber</th></tr></thead>
+    <tbody>
+      <tr><td>Umfrage anlegen</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Stimme abgeben, ändern, zurückziehen (solange laufend)</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Zwischenergebnis (Summen) sehen</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Wer was gewählt hat: offene Umfrage</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Wer was gewählt hat: verdeckte Umfrage</td><td class="c n">nein</td><td class="c y">ja</td><td class="c p">technisch ja</td></tr>
+      <tr><td>Wer überhaupt abgestimmt hat: verdeckte Umfrage</td><td class="c n">nein</td><td class="c y">ja</td><td class="c p">technisch ja</td></tr>
+      <tr><td>Titel, Beschreibung, Fälligkeitsdatum ändern</td><td class="c n">nein</td><td class="c y">ja, jederzeit</td><td class="c n">nein</td></tr>
+      <tr><td>Optionen und Auswahlmodus ändern</td><td class="c n">nein</td><td class="c p">bis zur ersten Stimme</td><td class="c n">nein</td></tr>
+      <tr><td>Sichtbarkeit ändern</td><td class="c n">nein</td><td class="c p">frei bis zur ersten Stimme, danach nur offen → verdeckt</td><td class="c n">nein</td></tr>
+      <tr><td>Beenden, verlängern, wieder öffnen</td><td class="c n">nein</td><td class="c y">ja</td><td class="c n">nein</td></tr>
+      <tr><td>Umfrage samt Stimmen löschen</td><td class="c n">nein</td><td class="c y">ja, mit Rückfrage</td><td class="c p">technisch ja</td></tr>
+      <tr><td>Artefakt freigeben, Zugriffsregeln ändern</td><td class="c n">nein</td><td class="c n">nein</td><td class="c y">ja</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="anforderungen"><div class="wrap">
+  <h2>Fachliche Anforderungen des MVP</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ID</th><th>Anforderung</th><th>Akzeptanzkriterium</th></tr></thead>
+    <tbody>
+      <tr><td class="id">F-01</td><td>Umfrage anlegen</td><td>Titel (Pflicht), Beschreibung (optional), mindestens zwei eindeutige Optionen in vom Ersteller festgelegter Reihenfolge.</td></tr>
+      <tr><td class="id">F-02</td><td>Auswahlmodus wählen</td><td>Einzelauswahl: genau eine Option je Stimme. Mehrfachauswahl: beliebig viele, ohne Obergrenze.</td></tr>
+      <tr><td class="id">F-03</td><td>Fälligkeitsdatum setzen oder abschalten</td><td>Datum und Uhrzeit, vorbelegt 23:59 Uhr, deutsche Zeit. Ohne Fälligkeitsdatum läuft die Umfrage, bis der Ersteller sie beendet.</td></tr>
+      <tr><td class="id">F-04</td><td>Sichtbarkeit wählen</td><td>Offen oder verdeckt, Wirkung gemäß <a href="#sichtbarkeit">Sichtbarkeitsmatrix</a>.</td></tr>
+      <tr><td class="id">F-05</td><td>Umfragelink teilen</td><td>Nach dem Anlegen und auf jeder eigenen Umfrage gibt es „Link kopieren“. Der Link öffnet direkt die Umfrage.</td></tr>
+      <tr><td class="id">F-06</td><td>Abstimmen</td><td>Teilnehmer wählen Optionen und speichern. Pro Person und Umfrage gibt es höchstens eine Stimme.</td></tr>
+      <tr><td class="id">F-07</td><td>Stimme ändern oder zurückziehen</td><td>Beliebig oft, solange die Umfrage läuft.</td></tr>
+      <tr><td class="id">F-08</td><td>Zwischenergebnis live</td><td>Summen je Option aktualisieren sich ohne Neuladen, bei offenen Umfragen mit Namen.</td></tr>
+      <tr><td class="id">F-09</td><td>Hinweis bei verdeckten Umfragen</td><td>Beim Abstimmen steht: „Deine Wahl ist für andere Teilnehmer nicht sichtbar, der Ersteller sieht sie aber.“</td></tr>
+      <tr><td class="id">F-10</td><td>Beenden</td><td>Automatisch beim Fälligkeitsdatum oder manuell durch den Ersteller. Danach keine Stimmabgabe mehr.</td></tr>
+      <tr><td class="id">F-11</td><td>Verlängern und wieder öffnen</td><td>Der Ersteller setzt ein neues Fälligkeitsdatum in der Zukunft oder schaltet die Begrenzung ab.</td></tr>
+      <tr><td class="id">F-12</td><td>Bearbeiten</td><td>Titel, Beschreibung und Fälligkeitsdatum jederzeit. Optionen und Auswahlmodus nur bis zur ersten Stimme.</td></tr>
+      <tr><td class="id">F-13</td><td>Löschen</td><td>Der Ersteller löscht die Umfrage samt allen Stimmen nach einer Rückfrage in der Seite.</td></tr>
+      <tr><td class="id">F-14</td><td>Meine Umfragen</td><td>Startansicht mit zwei Listen: „Von mir erstellt“ und „Abgestimmt“, jeweils mit Zustand und Fälligkeitsdatum.</td></tr>
+      <tr><td class="id">F-15</td><td>FI-SP-Design</td><td>Header mit Logo, linke Navigation („Meine Umfragen“, „Neue Umfrage“), Farben und Schrift aus dem FI-SP-Token-Set, helles Design.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="regeln"><div class="wrap two">
+  <div>
+    <h2>Geschäftsregeln</h2>
+    <ol class="txt">
+      <li><b>Gesperrte Struktur:</b> Mit der ersten Stimme sind Optionen und Auswahlmodus fest. Sonst würden abgegebene Stimmen ungültig.</li>
+      <li><b>Sichtbarkeit nur diskreter:</b> Nach der ersten Stimme ist nur der Wechsel offen → verdeckt erlaubt. Wer verdeckt abgestimmt hat, wird nie nachträglich sichtbar.</li>
+      <li><b>Wieder öffnen</b> verlangt ein Fälligkeitsdatum in der Zukunft oder keines. Sonst wäre die Umfrage sofort wieder beendet.</li>
+      <li><b>Eine Stimme pro Person:</b> Die Person wird über ihre Anmeldung erkannt, nicht über einen eingegebenen Namen.</li>
+      <li><b>Nur der Ersteller</b> legt Optionen fest. Teilnehmer schlagen keine Optionen vor.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Validierung beim Anlegen</h2>
+    <ul>
+      <li>Titel: 1 bis 120 Zeichen.</li>
+      <li>Beschreibung: bis 1.000 Zeichen.</li>
+      <li>Optionen: 2 bis 50, jede 1 bis 120 Zeichen, ohne Duplikate (Vergleich ohne Groß- und Kleinschreibung, Leerzeichen am Rand entfernt).</li>
+      <li>Fälligkeitsdatum: leer oder in der Zukunft.</li>
+    </ul>
+    <p class="meta">Die Längengrenzen sind ein Vorschlag aus dem Konzept und können in der Umsetzung angepasst werden.</p>
+  </div>
+</div></section>
+
+<section id="zustand"><div class="wrap">
+  <h2>Zustandsmodell: laufend oder beendet, sonst nichts</h2>
+  <p>Eine Umfrage kennt nur zwei Zustände. „Offen“ ist bewusst kein Zustand, weil das Wort für die Sichtbarkeit reserviert ist.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 900 260" role="img" aria-label="Zustandsmodell: Anlegen führt zu laufend. Laufend wechselt durch Fälligkeitsdatum oder manuelles Beenden zu beendet. Wieder öffnen führt zurück. Aus beiden Zuständen kann gelöscht werden.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <circle cx="40" cy="110" r="10" fill="currentColor"/>
+      <line x1="52" y1="110" x2="198" y2="110" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="125" y="98" font-size="13" text-anchor="middle" fill="currentColor">Ersteller legt an</text>
+      <rect x="200" y="78" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="290" y="116" font-size="18" font-weight="700" text-anchor="middle" fill="currentColor">Laufend</text>
+      <rect x="560" y="78" width="180" height="64" fill="none" stroke="#e22126" stroke-width="3"/>
+      <text x="650" y="116" font-size="18" font-weight="700" text-anchor="middle" fill="currentColor">Beendet</text>
+      <path d="M380,96 C440,60 500,60 558,96" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="470" y="44" font-size="13" text-anchor="middle" fill="currentColor">Fälligkeitsdatum erreicht</text>
+      <text x="470" y="60" font-size="13" text-anchor="middle" fill="currentColor">oder Ersteller beendet</text>
+      <path d="M558,126 C500,162 440,162 382,126" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+      <text x="470" y="178" font-size="13" text-anchor="middle" fill="currentColor">Ersteller öffnet wieder</text>
+      <text x="470" y="194" font-size="13" text-anchor="middle" fill="currentColor">(neues Datum in der Zukunft oder ohne)</text>
+      <line x1="290" y1="142" x2="290" y2="226" stroke="currentColor" stroke-width="2"/>
+      <line x1="650" y1="142" x2="650" y2="226" stroke="currentColor" stroke-width="2"/>
+      <line x1="290" y1="226" x2="790" y2="226" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+      <circle cx="808" cy="226" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="808" cy="226" r="7" fill="currentColor"/>
+      <text x="808" y="200" font-size="13" text-anchor="middle" fill="currentColor">gelöscht</text>
+      <text x="470" y="246" font-size="13" text-anchor="middle" fill="currentColor">Ersteller löscht samt Stimmen</text>
+    </svg>
+    </div>
+    <figcaption>Stimmen können nur im Zustand „laufend“ abgegeben, geändert oder zurückgezogen werden. „Verlängern“ heißt, in einer laufenden Umfrage das Fälligkeitsdatum zu ändern; das ist kein eigener Zustand.</figcaption>
+  </figure>
+</div></section>
+
+<section id="sichtbarkeit"><div class="wrap">
+  <h2>Sichtbarkeit: verdeckt heißt nicht anonym</h2>
+  <p>Die Regeln gelten während der Laufzeit und nach dem Ende gleich. Das Zwischenergebnis heißt nach dem Ende „Ergebnis“.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Was wird angezeigt?</th><th>Offen, für Teilnehmer</th><th>Verdeckt, für Teilnehmer</th><th>Für den Ersteller</th></tr></thead>
+    <tbody>
+      <tr><td>Summen je Option</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Wer welche Option gewählt hat</td><td class="c y">ja</td><td class="c n">nein</td><td class="c y">ja</td></tr>
+      <tr><td>Wer überhaupt abgestimmt hat</td><td class="c y">ja</td><td class="c n">nein</td><td class="c y">ja</td></tr>
+      <tr><td>Eigene Stimme</td><td class="c y">ja</td><td class="c y">ja</td><td class="c y">ja</td></tr>
+      <tr><td>Hinweis „der Ersteller sieht deine Wahl“</td><td class="c n">nein</td><td class="c y">ja</td><td class="c n">entfällt</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="glossar"><div class="wrap">
+  <h2>Glossar</h2>
+  <p>Diese Begriffe gelten verbindlich für Oberfläche, Code und Gespräche. Die Quelle ist <code>CONTEXT.md</code> im Repository.</p>
+  <dl class="gl">
+    <dt>Umfrage</dt><dd>Eine Frage mit Titel, optionaler Beschreibung und mindestens zwei Optionen, über die Teilnehmer abstimmen.<small>Vermeiden: Abstimmung, Poll, Event-Check</small></dd>
+    <dt>Ersteller</dt><dd>Die eine Person, die eine Umfrage angelegt hat und sie allein verwaltet. Sie kann auch selbst abstimmen.<small>Vermeiden: Admin, Besitzer, Organisator</small></dd>
+    <dt>Teilnehmer</dt><dd>Eine Person aus der FISP-Organisation, die über den Umfragelink teilnimmt und über ihre Anmeldung erkannt wird.<small>Vermeiden: Nutzer, Kollege, Wähler</small></dd>
+    <dt>Umfragelink</dt><dd>Der generierte Link zu einer Umfrage. Er ist der einzige Weg zu einer fremden Umfrage.<small>Vermeiden: Einladung, URL</small></dd>
+    <dt>Meine Umfragen</dt><dd>Die Umfragen, die eine Person erstellt oder an denen sie mit einer Stimme teilgenommen hat.<small>Vermeiden: Dashboard, alle Umfragen</small></dd>
+    <dt>Option</dt><dd>Eine vom Ersteller vorgegebene Antwortmöglichkeit, zunächst immer Freitext, eindeutig innerhalb der Umfrage.<small>Vermeiden: Antwort, Choice</small></dd>
+    <dt>Stimme</dt><dd>Die aktuelle Auswahl eines Teilnehmers in einer Umfrage. Höchstens eine pro Person, änderbar und zurückziehbar, solange die Umfrage läuft.<small>Vermeiden: Vote, Abgabe</small></dd>
+    <dt>Auswahlmodus</dt><dd>Einzelauswahl (genau eine Option) oder Mehrfachauswahl (beliebig viele, ohne Obergrenze).<small>Vermeiden: Single-/Multiple-Choice als Fachbegriff</small></dd>
+    <dt>Zwischenergebnis</dt><dd>Die Anzahl der Stimmen je Option, solange die Umfrage läuft.<small>Vermeiden: Statistik</small></dd>
+    <dt>Ergebnis</dt><dd>Das Zwischenergebnis zum Zeitpunkt des Endes.<small>Vermeiden: Endstand</small></dd>
+    <dt>Sichtbarkeit</dt><dd>Offen (Summen und Namen) oder verdeckt (nur Summen). Der Ersteller sieht immer alles.<small>Vermeiden: öffentlich/privat, anonym</small></dd>
+    <dt>Fälligkeitsdatum</dt><dd>Optionaler Zeitpunkt (Datum und Uhrzeit, deutsche Zeit), zu dem eine Umfrage automatisch endet.<small>Vermeiden: Deadline, Frist</small></dd>
+    <dt>Laufend / Beendet</dt><dd>Die beiden Zustände einer Umfrage.<small>Vermeiden: offen/geschlossen, aktiv/inaktiv</small></dd>
+    <dt>Gesperrte Struktur</dt><dd>Ab der ersten Stimme sind Optionen und Auswahlmodus fest, und die Sichtbarkeit kann nur noch verdeckter werden.<small>Vermeiden: Freeze</small></dd>
+  </dl>
+</div></section>
+
+<section id="abgrenzung"><div class="wrap two">
+  <div>
+    <h2>Nicht im MVP</h2>
+    <ul>
+      <li>Datums- und Zeitoptionen mit Kalenderauswahl (Ausbaustufe 2)</li>
+      <li>Mitverwalter oder Übergabe einer Umfrage</li>
+      <li>Höchstzahl wählbarer Optionen bei Mehrfachauswahl</li>
+      <li>Optionsvorschläge durch Teilnehmer</li>
+      <li>Automatische Löschung beendeter Umfragen</li>
+      <li>Benachrichtigungen (Teams, E-Mail) bei Ende oder neuer Stimme</li>
+      <li>Anonyme Umfragen</li>
+      <li>Dunkelmodus, andere Sprachen</li>
+      <li>Liste aller Umfragen der Organisation</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Bewusst ausgeschlossen</h2>
+    <p><b>Anonym</b> ist ein anderes Konzept als verdeckt: Dort sähe auch der Ersteller keine Namen. Mit der gewählten Plattform ist das nicht zuverlässig umsetzbar (siehe ADR 0002).</p>
+    <p><b>Eine öffentliche Liste</b> aller Umfragen würde Planungen fremder Teams offenlegen. Der Umfragelink bleibt der einzige Zugang.</p>
+  </div>
+</div></section>
+
+<div class="part"><div class="wrap"><p>Teil B</p><h2>IT-Konzept</h2></div></div>
+
+<section id="architektur"><div class="wrap">
+  <h2>Architektur: eine Seite, zwei Plattformfähigkeiten, kein eigener Server</h2>
+  <p>Die Anwendung ist eine einzelne HTML-Seite mit JavaScript, die als Claude-Artefakt veröffentlicht wird. Zwei Fähigkeiten der Plattform tragen sie: <code>db</code> ist die Cloud-Dokumentablage (JSON-Dokumente, live synchronisiert), und <code>user</code> liefert die angemeldete Person samt Name. Dagegen entschieden haben wir uns bei einer eigenen Azure-App mit Table Storage, weil sie ohne Login auskommen müsste und Teilnehmer sich als andere ausgeben könnten (ADR 0001).</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 960 300" role="img" aria-label="Architektur: Teams-Nachricht mit Umfragelink, Browser öffnet claude.ai, claude.ai prüft Anmeldung und Freigabe und liefert die Artefakt-Seite aus. Die Seite liest und schreibt Umfragen und Stimmen über db und löst Namen über user auf.">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <rect x="10" y="40" width="150" height="70" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="85" y="70" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">Microsoft Teams</text>
+      <text x="85" y="90" font-size="13" text-anchor="middle" fill="currentColor">Nachricht mit Link</text>
+      <line x1="160" y1="75" x2="238" y2="75" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/>
+      <text x="199" y="65" font-size="12" text-anchor="middle" fill="currentColor">Klick</text>
+      <rect x="240" y="20" width="700" height="260" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="256" y="42" font-size="13" fill="currentColor">claude.ai, FISP-Organisation</text>
+      <rect x="260" y="55" width="190" height="70" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="355" y="85" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">Anmeldung und</text>
+      <text x="355" y="104" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">Freigabe</text>
+      <line x1="450" y1="90" x2="528" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/>
+      <text x="489" y="80" font-size="12" text-anchor="middle" fill="currentColor">liefert aus</text>
+      <rect x="530" y="55" width="190" height="70" fill="none" stroke="#e22126" stroke-width="3"/>
+      <text x="625" y="85" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">Artefakt-Seite</text>
+      <text x="625" y="104" font-size="13" text-anchor="middle" fill="currentColor">index.html + logik.js</text>
+      <line x1="590" y1="125" x2="590" y2="188" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="610" y1="188" x2="610" y2="127" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/>
+      <text x="580" y="160" font-size="12" text-anchor="end" fill="currentColor">schreibt</text>
+      <text x="620" y="160" font-size="12" fill="currentColor">live lesen</text>
+      <rect x="500" y="190" width="220" height="74" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="610" y="216" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">db: Dokumentablage</text>
+      <text x="610" y="236" font-size="13" text-anchor="middle" fill="currentColor">umfragen/…  stimmen/…</text>
+      <text x="610" y="254" font-size="13" text-anchor="middle" fill="currentColor">Zugriffsregeln je Pfad</text>
+      <line x1="720" y1="90" x2="768" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/>
+      <rect x="770" y="55" width="150" height="70" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="845" y="85" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">user</text>
+      <text x="845" y="104" font-size="13" text-anchor="middle" fill="currentColor">ID und Name</text>
+      <text x="744" y="80" font-size="12" text-anchor="middle" fill="currentColor">fragt</text>
+      <text x="355" y="160" font-size="13" text-anchor="middle" fill="currentColor">Freigabe „Organisation:</text>
+      <text x="355" y="178" font-size="13" text-anchor="middle" fill="currentColor">Contributor“ setzt der Betreiber</text>
+    </svg>
+    </div>
+    <figcaption>Es gibt keine eigenen Server, Funktionen oder Zugangsdaten. Die Seite kann keine fremden Hosts aufrufen; das ist eine Vorgabe der Plattform und zugleich der Grund, warum eine Anbindung an Azure ausscheidet.</figcaption>
+  </figure>
+  <h3>Bausteine im Repository</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Datei</th><th>Inhalt</th></tr></thead>
+    <tbody>
+      <tr><td><code>app/index.html</code></td><td>Oberfläche: Header, Navigation, Ansichten „Meine Umfragen“, „Neue Umfrage“, Umfrage; Anbindung an <code>db</code> und <code>user</code>.</td></tr>
+      <tr><td><code>app/logik.js</code></td><td>Reine Fachlogik ohne Plattformzugriff: Zustand, Validierung, Auswertung, Sichtbarkeitsfilter, Link-Kodierung. Im Browser und mit Node testbar.</td></tr>
+      <tr><td><code>app/logik.test.js</code></td><td>Unit-Tests mit <code>node --test</code>.</td></tr>
+      <tr><td><code>CONTEXT.md</code>, <code>docs/adr/</code></td><td>Glossar und Architekturentscheidungen.</td></tr>
+      <tr><td><code>docs/konzept/index.html</code></td><td>Dieses Konzept.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="datenmodell"><div class="wrap">
+  <h2>Datenmodell: zwei Sammlungen, je Person ein eigener Bereich</h2>
+  <p>Jede Person schreibt nur in ihren eigenen Teilbaum. Umfragen liegen unter der ID ihres Erstellers, Stimmen unter der ID des Teilnehmers. Gespeichert werden nur IDs, nie Namen. Namen werden beim Anzeigen über <code>user.profiles()</code> aufgelöst und sind damit immer aktuell.</p>
+  <h3>Umfrage: <code>umfragen/&lt;erstellerId&gt;/liste/&lt;umfrageId&gt;</code></h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Feld</th><th>Typ</th><th>Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td><code>titel</code></td><td>Text</td><td>1 bis 120 Zeichen</td></tr>
+      <tr><td><code>beschreibung</code></td><td>Text</td><td>optional, bis 1.000 Zeichen</td></tr>
+      <tr><td><code>optionen</code></td><td>Liste von <code>{id, text}</code></td><td>2 bis 50, Reihenfolge = Anzeigereihenfolge; die <code>id</code> bleibt stabil</td></tr>
+      <tr><td><code>auswahlmodus</code></td><td><code>"einzel"</code> | <code>"mehrfach"</code></td><td>Einzelauswahl oder Mehrfachauswahl</td></tr>
+      <tr><td><code>sichtbarkeit</code></td><td><code>"offen"</code> | <code>"verdeckt"</code></td><td>siehe Sichtbarkeitsmatrix</td></tr>
+      <tr><td><code>faelligAm</code></td><td>ISO-Zeitpunkt | <code>null</code></td><td>automatisches Ende; <code>null</code> = ohne zeitliche Begrenzung</td></tr>
+      <tr><td><code>beendetAm</code></td><td>ISO-Zeitpunkt | <code>null</code></td><td>manuelles Ende durch den Ersteller; beim Wiederöffnen <code>null</code></td></tr>
+      <tr><td><code>erstelltAm</code>, <code>geaendertAm</code></td><td>ISO-Zeitpunkt</td><td>Protokoll</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Stimmen einer Person: <code>stimmen/&lt;teilnehmerId&gt;</code></h3>
+  <p>Ein Dokument pro Person, mit einem Eintrag pro Umfrage, an der sie teilnimmt. Das Feld <code>umfragen</code> erlaubt die Abfrage „alle Stimmen zu Umfrage X“ mit <code>array-contains</code>.</p>
+<pre><button class="copy" type="button" data-copy="bsp1">Kopieren</button><code id="bsp1">{
+  "umfragen": ["&lt;erstellerId&gt;~k7p2xq9a1m"],
+  "auswahl": {
+    "&lt;erstellerId&gt;~k7p2xq9a1m": { "optionen": ["o2"], "geaendertAm": "2026-12-03T09:14:00Z" }
+  }
+}</code></pre>
+  <p>Stimme zurückziehen heißt: Eintrag aus <code>auswahl</code> und Schlüssel aus <code>umfragen</code> entfernen.</p>
+</div></section>
+
+<section id="zugriff"><div class="wrap two">
+  <div>
+    <h2>Zugriffsregeln: alle lesen, jeder schreibt nur sein Eigenes</h2>
+    <p>Die Regeln werden mit der Seite deklariert. <code>{self}</code> ist der Teilbaum der jeweils angemeldeten Person. Der Betreiber (<code>owner</code>) kann zusätzlich aufräumen.</p>
+<pre><button class="copy" type="button" data-copy="bsp2">Kopieren</button><code id="bsp2">{
+  "db": { "rules": [
+    { "path": "umfragen",        "read": "view", "write": "owner" },
+    { "path": "umfragen/{self}", "read": "view", "write": "interact" },
+    { "path": "stimmen",         "read": "view", "write": "owner" },
+    { "path": "stimmen/{self}",  "read": "view", "write": "interact" }
+  ] },
+  "user": { "scopes": ["profile"] }
+}</code></pre>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Was die Regeln absichern</h3>
+    <ul>
+      <li>Niemand kann die Umfrage eines anderen ändern oder löschen.</li>
+      <li>Niemand kann für einen anderen abstimmen oder dessen Stimme ändern.</li>
+    </ul>
+    <h3>Was nur die Oberfläche absichert (ADR 0002)</h3>
+    <ul>
+      <li>Verdeckte Umfragen: Stimmen sind für alle Teilnehmer lesbar abgelegt, nur nicht angezeigt.</li>
+      <li>Gesperrte Struktur und Sichtbarkeitswechsel beim Ersteller.</li>
+      <li>Keine Stimmabgabe nach dem Ende.</li>
+    </ul>
+    <p>Die Auswertung verwirft deshalb Stimmen, die nicht zum Auswahlmodus passen, Optionen referenzieren, die es nicht gibt, oder nach dem Ende geändert wurden.</p>
+  </div>
+</div></section>
+
+<section id="link"><div class="wrap two">
+  <div>
+    <h2>Umfragelink und Navigation</h2>
+    <p>Die Plattform reicht nur einen einfachen Anker aus Buchstaben, Ziffern und Bindestrichen an die Seite weiter. Der Link kodiert deshalb Ersteller und Umfrage so:</p>
+    <pre><code>https://claude.ai/artifact/&lt;artefakt&gt;#u-&lt;erstellerId hex&gt;-&lt;umfrageId&gt;</code></pre>
+    <ul>
+      <li><code>erstellerId</code> wird hexadezimal kodiert, damit nur erlaubte Zeichen vorkommen.</li>
+      <li><code>umfrageId</code>: 10 zufällige Zeichen aus a–z und 0–9.</li>
+      <li>Die Basisadresse des Artefakts steht nach der ersten Veröffentlichung als Konstante im Code, weil die Seite in einem Rahmen läuft und ihre öffentliche Adresse nicht selbst kennt.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Ansichten</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Anker</th><th>Ansicht</th></tr></thead>
+      <tbody>
+        <tr><td><code>#meine</code> oder leer</td><td>Meine Umfragen (Start)</td></tr>
+        <tr><td><code>#neu</code></td><td>Neue Umfrage anlegen</td></tr>
+        <tr><td><code>#u-…</code></td><td>Umfrage: abstimmen, Zwischenergebnis; für den Ersteller zusätzlich Verwaltung</td></tr>
+      </tbody>
+    </table></div>
+    <p>„Link kopieren“ nutzt die Zwischenablage aus einem Klick heraus. Schlägt das fehl, zeigt die Seite den Link markiert zum manuellen Kopieren.</p>
+  </div>
+</div></section>
+
+<section id="logik"><div class="wrap">
+  <h2>Fachlogik in reinen Funktionen</h2>
+  <p>Alles, was fachlich entscheidet, steht in <code>logik.js</code> und kennt weder Oberfläche noch Plattform. So lässt es sich mit Node testen.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td><code>zustand(umfrage, jetzt)</code></td><td><code>"beendet"</code>, wenn <code>beendetAm</code> gesetzt ist oder <code>faelligAm ≤ jetzt</code>, sonst <code>"laufend"</code>. Kein Hintergrundprozess nötig: Das Ende wird beim Lesen berechnet.</td></tr>
+      <tr><td><code>endzeit(umfrage)</code></td><td>Der frühere Zeitpunkt aus <code>beendetAm</code> und <code>faelligAm</code>, für die Auswertung.</td></tr>
+      <tr><td><code>validiereUmfrage(entwurf, jetzt)</code></td><td>Regeln aus <a href="#regeln">Validierung</a>, liefert eine Fehlerliste je Feld.</td></tr>
+      <tr><td><code>erlaubteAenderungen(alt, neu, hatStimmen)</code></td><td>Gesperrte Struktur und Sichtbarkeit nur offen → verdeckt.</td></tr>
+      <tr><td><code>gueltigeStimme(umfrage, auswahl)</code></td><td>Passt die Auswahl zum Auswahlmodus, gibt es alle Optionen, liegt sie vor der Endzeit?</td></tr>
+      <tr><td><code>auswerten(umfrage, stimmen)</code></td><td>Summen je Option und Zuordnung Option → Teilnehmer-IDs, nur gültige Stimmen.</td></tr>
+      <tr><td><code>sichtFuer(auswertung, umfrage, betrachterId)</code></td><td>Filtert Namen und Teilnehmerliste gemäß Sichtbarkeit; der Ersteller bekommt alles.</td></tr>
+      <tr><td><code>linkKodieren</code> / <code>linkLesen</code></td><td>Anker <code>#u-…</code> erzeugen und zerlegen.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Zeit</h3>
+  <p>Das Fälligkeitsdatum wird als Datum und Uhrzeit in deutscher Zeit eingegeben, als UTC-Zeitpunkt gespeichert und in Europe/Berlin angezeigt. Ob eine Umfrage beendet ist, entscheidet die Uhr des Browsers. Eine falsch gehende Uhr verschiebt das Ende für diese Person.</p>
+</div></section>
+
+<section id="sicherheit"><div class="wrap two">
+  <div>
+    <h2>Sicherheit und Datenschutz</h2>
+    <div class="note"><b>Vor Produktivnahme klären</b>Die Daten liegen auf der Claude-Plattform von Anthropic im Rahmen der FISP-Organisation, nicht in einem FISP-Rechenzentrum. Datenschutz und Informationssicherheit müssen die Nutzung für diesen Zweck freigeben.</div>
+    <ul>
+      <li><b>Personenbezug:</b> gespeichert werden nur Personen-IDs, Auswahl und Zeitpunkte. Namen werden nie abgelegt.</li>
+      <li><b>Zugang:</b> nur angemeldete Mitglieder der FISP-Organisation mit mindestens Contributor-Freigabe.</li>
+      <li><b>Darstellung:</b> alle Texte aus der Ablage werden als Text gesetzt, nie als HTML. Das verhindert eingeschleusten Code über Titel oder Optionen.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Grenzen von „verdeckt“</h3>
+    <p>Die Zugriffsregeln hängen an der Person, nicht an der Umfrage. Weil der Ersteller ein normaler Teilnehmer ist und die Stimmen seiner Umfrage lesen muss, sind Stimmen für alle lesbar abgelegt. Wer die Rohdaten im Browser untersucht, kann bei verdeckten Umfragen Namen sehen.</p>
+    <p>Außerdem kann der Betreiber (Inhaber oder Editor des Artefakts) technisch alle Stimmen lesen und die Regeln jederzeit ändern. Deshalb gilt: Verdeckte Umfragen sind für Eventplanung geeignet, nicht für vertrauliche Themen.</p>
+  </div>
+</div></section>
+
+<section id="grenzen"><div class="wrap">
+  <h2>Mengengerüst und Plattformgrenzen</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Grenze der Plattform</th><th>Wert</th><th>Bedeutung für die Umfrageplanung</th></tr></thead>
+    <tbody>
+      <tr><td>Dokumente je Artefakt</td><td>25.000</td><td>Ein Dokument pro Umfrage plus eines pro abstimmender Person. Reicht für mehrere Tausend Umfragen.</td></tr>
+      <tr><td>Größe eines Dokuments</td><td>256 KiB</td><td>Ein Stimmen-Dokument fasst grob über tausend Teilnahmen einer Person.</td></tr>
+      <tr><td>Abfragen ohne Index</td><td>gut bis wenige Tausend Dokumente</td><td>Die Abfrage auf <code>stimmen</code> durchsucht ein Dokument pro Person; passt zur Größe der FISP.</td></tr>
+      <tr><td>Live-Abonnements je Ansicht</td><td>64</td><td>Eine Umfrageansicht braucht zwei; „Meine Umfragen“ lädt Umfragen gebündelt statt einzeln zu abonnieren.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Die Grenzen stammen aus der Dokumentation der Artefakt-Plattform, Stand 02.12.2026.</p>
+</div></section>
+
+<section id="betrieb"><div class="wrap two">
+  <div>
+    <h2>Betrieb und Freigabe</h2>
+    <ol class="txt">
+      <li>Seite und Logik werden aus dem Repository als Artefakt „Umfrageplanung“ veröffentlicht.</li>
+      <li>Zugriffsregeln und Fähigkeiten (<code>db</code>, <code>user</code>) werden deklariert.</li>
+      <li>Die Basisadresse des Artefakts wird als Konstante eingetragen und neu veröffentlicht.</li>
+      <li>Der Betreiber gibt das Artefakt in claude.ai für die FISP-Organisation mit der Stufe <b>Contributor</b> frei. Mit Viewer oder Commenter kann niemand abstimmen.</li>
+      <li>Updates: Änderung im Repository, Review, neue Version veröffentlichen. Die Daten bleiben über Versionen hinweg erhalten.</li>
+    </ol>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Verantwortung</h3>
+    <ul>
+      <li><b>Betreiber:</b> eine benannte Person, der das Artefakt gehört. Wird das Artefakt gelöscht, sind alle Umfragen weg.</li>
+      <li><b>Sicherung:</b> keine automatische Datensicherung. Bei Bedarf liest der Betreiber die Ablage mit Claude aus und legt einen Export ab.</li>
+      <li><b>Aufräumen:</b> Löscht ein Ersteller eine Umfrage, bleiben fremde Stimmeneinträge verwaist. Die Seite entfernt sie beim nächsten Besuch der jeweiligen Person aus deren eigenem Dokument.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="test"><div class="wrap">
+  <h2>Testkonzept</h2>
+  <p>Die Fachlogik wird testgetrieben mit <code>node --test</code> entwickelt. Die Oberfläche wird mit diesen Szenarien abgenommen:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Szenario</th><th>Erwartung</th></tr></thead>
+    <tbody>
+      <tr><td>Anna legt eine Einzelauswahl-Umfrage an und teilt den Link in Teams; Bernd öffnet ihn.</td><td>Bernd sieht direkt die Umfrage, ohne Umweg über eine Liste.</td></tr>
+      <tr><td>Bernd wählt „Freitag“, dann „Donnerstag“.</td><td>Eine Stimme für Donnerstag, keine für Freitag.</td></tr>
+      <tr><td>Bernd zieht seine Stimme zurück.</td><td>Die Umfrage verschwindet aus seinen „Abgestimmt“-Umfragen, die Summe sinkt.</td></tr>
+      <tr><td>Verdeckte Umfrage: Clara schaut sich das Zwischenergebnis an.</td><td>Clara sieht Summen, keine Namen und keine Teilnehmerliste, aber den Hinweis zum Ersteller.</td></tr>
+      <tr><td>Anna will nach Bernds Stimme eine Option umbenennen.</td><td>Optionen und Auswahlmodus sind gesperrt, Titel und Fälligkeitsdatum nicht.</td></tr>
+      <tr><td>Anna will eine offene Umfrage mit Stimmen auf verdeckt stellen, danach zurück auf offen.</td><td>Der erste Wechsel klappt, der zweite wird verhindert.</td></tr>
+      <tr><td>Das Fälligkeitsdatum verstreicht, während Bernd die Seite offen hat.</td><td>Die Seite zeigt „beendet“, Abstimmen ist nicht mehr möglich.</td></tr>
+      <tr><td>Anna öffnet die abgelaufene Umfrage wieder.</td><td>Sie muss ein Datum in der Zukunft setzen oder die Begrenzung abschalten.</td></tr>
+      <tr><td>Ein Titel enthält <code>&lt;script&gt;</code>.</td><td>Er wird als Text angezeigt, es wird nichts ausgeführt.</td></tr>
+      <tr><td>Eine Person mit Viewer-Freigabe öffnet den Link.</td><td>Sie sieht die Umfrage mit dem Hinweis, dass sie nicht abstimmen kann.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="risiken"><div class="wrap">
+  <h2>Risiken und offene Punkte</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Risiko</th><th>Auswirkung</th><th>Maßnahme</th></tr></thead>
+    <tbody>
+      <tr><td>Freigabe durch Datenschutz und Informationssicherheit steht aus</td><td>Kein Produktivbetrieb möglich</td><td>Konzept vorlegen, vor dem Rollout klären</td></tr>
+      <tr><td>„Verdeckt“ ist technisch umgehbar</td><td>Namen bei verdeckten Umfragen für versierte Teilnehmer einsehbar</td><td>ADR 0002, Hinweistext, keine vertraulichen Themen</td></tr>
+      <tr><td>Nicht alle Kolleginnen und Kollegen haben einen Claude-Zugang</td><td>Link öffnet sich für sie nicht</td><td>Vor dem Rollout mit der Lizenzverwaltung abgleichen</td></tr>
+      <tr><td>Freigabe falsch gesetzt (Viewer statt Contributor)</td><td>Niemand kann abstimmen</td><td>Betriebsschritt 4, Hinweis in der Seite</td></tr>
+      <tr><td>Abhängigkeit von einer Person als Betreiber</td><td>Bei Löschung oder Weggang sind Daten weg</td><td>Betreiber benennen, Vertretung als Editor</td></tr>
+      <tr><td>Uhrzeit des Browsers bestimmt das Ende</td><td>Ende verschiebt sich bei falscher Uhr</td><td>Für Eventplanung tolerierbar</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap two">
+  <div>
+    <h2>Roadmap</h2>
+    <ol class="txt">
+      <li><b>MVP:</b> F-01 bis F-15, Fachlogik testgetrieben, Veröffentlichung und Freigabe in der FISP-Organisation.</li>
+      <li><b>Ausbaustufe 2:</b> Datums- und Zeitoptionen mit Kalenderauswahl und chronologischer Sortierung.</li>
+      <li><b>Später, nach Bedarf:</b> Mitverwalter, Höchstzahl bei Mehrfachauswahl, Dunkelmodus.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Quellen im Repository</h2>
+    <ul>
+      <li><code>CONTEXT.md</code>: Glossar</li>
+      <li><code>docs/adr/0001-claude-artefakt-als-plattform.md</code></li>
+      <li><code>docs/adr/0002-verdeckt-in-der-oberflaeche.md</code></li>
+      <li>Designvorlage: FI-SP-Tokens aus dem Artefakt „Raumbuchung“</li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">Umfrageplanung · Fach- und IT-Konzept · Entwurf 1.0 vom 02.12.2026 · FI-SP intern</div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Kopiert'; }
+      catch (e) { b.textContent = 'Bitte markieren'; }
+      setTimeout(() => { b.textContent = 'Kopieren'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
