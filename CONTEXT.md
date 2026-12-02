@@ -15,7 +15,7 @@ Die Person, die eine Umfrage angelegt hat und sie verwaltet.
 _Vermeiden_: Admin, Besitzer, Organisator
 
 **Teilnehmer**:
-Eine Person, die über den Umfragelink an einer Umfrage teilnimmt und sich dabei mit einem selbst eingegebenen Namen ausweist.
+Eine Person aus der FISP-Organisation, die über den Umfragelink an einer Umfrage teilnimmt; sie wird über ihre Anmeldung erkannt, nicht über einen eingegebenen Namen.
 _Vermeiden_: Nutzer, Kollege, Wähler
 
 **Umfragelink**:
@@ -29,11 +29,11 @@ Eine der vorgegebenen Antwortmöglichkeiten einer Umfrage; zunächst immer ein F
 _Vermeiden_: Antwort, Auswahl, Choice
 
 **Stimme**:
-Die aktuelle Auswahl eines Teilnehmers in einer Umfrage: eine oder mehrere Optionen, je nach Auswahlmodus. Ein Teilnehmer hat pro Umfrage genau eine Stimme, die er bis zum Ende ändern kann.
+Die aktuelle Auswahl eines Teilnehmers in einer Umfrage: eine oder mehrere Optionen, je nach Auswahlmodus. Ein Teilnehmer hat pro Umfrage höchstens eine Stimme, die er ändern oder zurückziehen kann, solange die Umfrage läuft.
 _Vermeiden_: Vote, Antwort, Abgabe
 
 **Auswahlmodus**:
-Legt fest, ob eine Stimme genau eine Option (**Einzelauswahl**) oder beliebig viele Optionen (**Mehrfachauswahl**) enthalten darf.
+Legt fest, ob eine Stimme genau eine Option (**Einzelauswahl**) oder beliebig viele Optionen ohne Obergrenze (**Mehrfachauswahl**) enthalten darf.
 _Vermeiden_: Single-Choice/Multiple-Choice als Fachbegriff, Typ
 
 ### Sichtbarkeit und Ergebnis
@@ -43,7 +43,7 @@ Die Anzahl der Stimmen je Option, solange die Umfrage läuft.
 _Vermeiden_: Statistik, Auswertung
 
 **Sichtbarkeit**:
-Legt fest, was Teilnehmer vom Abstimmverhalten der anderen sehen: **offen** (Zwischenergebnis und wer welche Option gewählt hat) oder **verdeckt** (nur das Zwischenergebnis, keine Namen). Der Ersteller sieht immer alles.
+Legt fest, was Teilnehmer vom Abstimmverhalten der anderen sehen: **offen** (Zwischenergebnis und wer welche Option gewählt hat) oder **verdeckt** (nur das Zwischenergebnis, weder Namen noch wer überhaupt abgestimmt hat). Der Ersteller sieht immer alles. Nach der ersten Stimme darf die Sichtbarkeit nur noch von offen auf verdeckt wechseln.
 _Vermeiden_: öffentlich/privat, anonym (verdeckt ist nicht anonym: der Ersteller sieht die Namen)
 
 ### Lebenszyklus
@@ -57,5 +57,5 @@ Zustand einer Umfrage. Nur in einer laufenden Umfrage können Stimmen abgegeben 
 _Vermeiden_: offen/geschlossen (kollidiert mit der Sichtbarkeit „offen“), aktiv/inaktiv
 
 **Gesperrte Struktur**:
-Sobald eine Umfrage mindestens eine Stimme hat, können Optionen und Auswahlmodus nicht mehr geändert werden; Titel, Beschreibung und Fälligkeitsdatum bleiben änderbar.
+Sobald eine Umfrage mindestens eine Stimme hat, können Optionen und Auswahlmodus nicht mehr geändert werden und die Sichtbarkeit nur noch verdeckter werden; Titel, Beschreibung und Fälligkeitsdatum bleiben änderbar.
 _Vermeiden_: Schreibschutz, Freeze
