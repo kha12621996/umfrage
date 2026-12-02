@@ -168,7 +168,8 @@ footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
       <tr><td>Wer was gewählt hat: verdeckte Umfrage</td><td class="c n">nein</td><td class="c y">ja</td><td class="c p">technisch ja</td></tr>
       <tr><td>Wer überhaupt abgestimmt hat: verdeckte Umfrage</td><td class="c n">nein</td><td class="c y">ja</td><td class="c p">technisch ja</td></tr>
       <tr><td>Titel, Beschreibung, Fälligkeitsdatum ändern</td><td class="c n">nein</td><td class="c y">ja, jederzeit</td><td class="c n">nein</td></tr>
-      <tr><td>Optionen und Auswahlmodus ändern</td><td class="c n">nein</td><td class="c p">bis zur ersten Stimme</td><td class="c n">nein</td></tr>
+      <tr><td>Optionen ändern</td><td class="c n">nein</td><td class="c p">bis zur ersten Stimme</td><td class="c n">nein</td></tr>
+      <tr><td>Auswahlmodus ändern</td><td class="c n">nein</td><td class="c p">jederzeit; zur Einzelauswahl nur, solange keine Stimme mehrere Optionen hat</td><td class="c n">nein</td></tr>
       <tr><td>Sichtbarkeit ändern</td><td class="c n">nein</td><td class="c p">frei bis zur ersten Stimme, danach nur offen → verdeckt</td><td class="c n">nein</td></tr>
       <tr><td>Beenden, verlängern, wieder öffnen</td><td class="c n">nein</td><td class="c y">ja</td><td class="c n">nein</td></tr>
       <tr><td>Umfrage samt Stimmen löschen</td><td class="c n">nein</td><td class="c y">ja, mit Rückfrage</td><td class="c p">technisch ja</td></tr>
@@ -193,7 +194,7 @@ footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
       <tr><td class="id">F-09</td><td>Hinweis bei verdeckten Umfragen</td><td>Beim Abstimmen steht: „Deine Wahl ist für andere Teilnehmer nicht sichtbar, der Ersteller sieht sie aber.“</td></tr>
       <tr><td class="id">F-10</td><td>Beenden</td><td>Automatisch beim Fälligkeitsdatum oder manuell durch den Ersteller. Danach keine Stimmabgabe mehr.</td></tr>
       <tr><td class="id">F-11</td><td>Verlängern und wieder öffnen</td><td>Der Ersteller setzt ein neues Fälligkeitsdatum in der Zukunft oder schaltet die Begrenzung ab.</td></tr>
-      <tr><td class="id">F-12</td><td>Bearbeiten</td><td>Titel, Beschreibung und Fälligkeitsdatum jederzeit. Optionen und Auswahlmodus nur bis zur ersten Stimme.</td></tr>
+      <tr><td class="id">F-12</td><td>Bearbeiten</td><td>Titel, Beschreibung, Fälligkeitsdatum und Auswahlmodus jederzeit (zur Einzelauswahl nur, solange keine Stimme mehrere Optionen hat). Optionen nur bis zur ersten Stimme.</td></tr>
       <tr><td class="id">F-13</td><td>Löschen</td><td>Der Ersteller löscht die Umfrage samt allen Stimmen nach einer Rückfrage in der Seite.</td></tr>
       <tr><td class="id">F-14</td><td>Meine Umfragen</td><td>Startansicht mit zwei Listen: „Von mir erstellt“ und „Abgestimmt“, jeweils mit Zustand und Fälligkeitsdatum.</td></tr>
       <tr><td class="id">F-15</td><td>FI-SP-Design</td><td>Header mit Logo, linke Navigation („Meine Umfragen“, „Neue Umfrage“), Farben und Schrift aus dem FI-SP-Token-Set, helles Design.</td></tr>
@@ -205,7 +206,8 @@ footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
   <div>
     <h2>Geschäftsregeln</h2>
     <ol class="txt">
-      <li><b>Gesperrte Struktur:</b> Mit der ersten Stimme sind Optionen und Auswahlmodus fest. Sonst würden abgegebene Stimmen ungültig.</li>
+      <li><b>Gesperrte Struktur:</b> Mit der ersten Stimme sind die Optionen fest. Sonst würden abgegebene Stimmen ungültig.</li>
+      <li><b>Auswahlmodus nachträglich:</b> Einzel → mehrfach ist immer erlaubt. Mehrfach → einzel nur, solange keine Stimme mehr als eine Option enthält.</li>
       <li><b>Sichtbarkeit nur diskreter:</b> Nach der ersten Stimme ist nur der Wechsel offen → verdeckt erlaubt. Wer verdeckt abgestimmt hat, wird nie nachträglich sichtbar.</li>
       <li><b>Wieder öffnen</b> verlangt ein Fälligkeitsdatum in der Zukunft oder keines. Sonst wäre die Umfrage sofort wieder beendet.</li>
       <li><b>Eine Stimme pro Person:</b> Die Person wird über ihre Anmeldung erkannt, nicht über einen eingegebenen Namen.</li>
@@ -288,7 +290,7 @@ footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
     <dt>Sichtbarkeit</dt><dd>Offen (Summen und Namen) oder verdeckt (nur Summen). Der Ersteller sieht immer alles.<small>Vermeiden: öffentlich/privat, anonym</small></dd>
     <dt>Fälligkeitsdatum</dt><dd>Optionaler Zeitpunkt (Datum und Uhrzeit, deutsche Zeit), zu dem eine Umfrage automatisch endet.<small>Vermeiden: Deadline, Frist</small></dd>
     <dt>Laufend / Beendet</dt><dd>Die beiden Zustände einer Umfrage.<small>Vermeiden: offen/geschlossen, aktiv/inaktiv</small></dd>
-    <dt>Gesperrte Struktur</dt><dd>Ab der ersten Stimme sind Optionen und Auswahlmodus fest, und die Sichtbarkeit kann nur noch verdeckter werden.<small>Vermeiden: Freeze</small></dd>
+    <dt>Gesperrte Struktur</dt><dd>Ab der ersten Stimme sind die Optionen fest, und die Sichtbarkeit kann nur noch verdeckter werden. Der Auswahlmodus bleibt änderbar, zur Einzelauswahl nur ohne Mehrfachstimmen.<small>Vermeiden: Freeze</small></dd>
   </dl>
 </div></section>
 
@@ -535,7 +537,7 @@ footer{padding-block:32px 48px;font-size:14px;color:var(--mut)}
       <tr><td>Bernd wählt „Freitag“, dann „Donnerstag“.</td><td>Eine Stimme für Donnerstag, keine für Freitag.</td></tr>
       <tr><td>Bernd zieht seine Stimme zurück.</td><td>Die Umfrage verschwindet aus seinen „Abgestimmt“-Umfragen, die Summe sinkt.</td></tr>
       <tr><td>Verdeckte Umfrage: Clara schaut sich das Zwischenergebnis an.</td><td>Clara sieht Summen, keine Namen und keine Teilnehmerliste, aber den Hinweis zum Ersteller.</td></tr>
-      <tr><td>Anna will nach Bernds Stimme eine Option umbenennen.</td><td>Optionen und Auswahlmodus sind gesperrt, Titel und Fälligkeitsdatum nicht.</td></tr>
+      <tr><td>Anna will nach Bernds Stimme eine Option umbenennen.</td><td>Optionen sind gesperrt; Titel, Fälligkeitsdatum und Auswahlmodus nicht.</td></tr>
       <tr><td>Anna will eine offene Umfrage mit Stimmen auf verdeckt stellen, danach zurück auf offen.</td><td>Der erste Wechsel klappt, der zweite wird verhindert.</td></tr>
       <tr><td>Das Fälligkeitsdatum verstreicht, während Bernd die Seite offen hat.</td><td>Die Seite zeigt „beendet“, Abstimmen ist nicht mehr möglich.</td></tr>
       <tr><td>Anna öffnet die abgelaufene Umfrage wieder.</td><td>Sie muss ein Datum in der Zukunft setzen oder die Begrenzung abschalten.</td></tr>

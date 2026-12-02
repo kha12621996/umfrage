@@ -633,13 +633,13 @@ function ansichtUmfrage(ref: UmfrageRef): void {
           titel: w.titel.trim(),
           beschreibung: w.beschreibung.trim(),
           optionen: gesperrt ? umfrage.optionen : w.optionen,
-          auswahlmodus: gesperrt ? umfrage.auswahlmodus : w.auswahlmodus,
+          auswahlmodus: w.auswahlmodus,
           sichtbarkeit: w.sichtbarkeit,
           faelligAm: w.faelligAm ?? null,
         };
         // Stand der Stimmen kann sich während des Bearbeitens geändert haben.
-        const verstoesse = erlaubteAenderungen(umfrage, neu, hatRoheStimmen());
-        if (verstoesse.length > 0) return { optionen: verstoesse.join(" ") };
+        const verstoesse = erlaubteAenderungen(umfrage, neu, stimmenFuer(key, stimmenDocs));
+        if (hatFehler(verstoesse)) return verstoesse;
         if (await umfrageSpeichern(neu, "Änderungen gespeichert.")) modusWechseln("normal");
         return null;
       },

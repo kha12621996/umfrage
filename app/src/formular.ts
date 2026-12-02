@@ -26,7 +26,7 @@ export interface FormularWerte {
 
 export interface FormularEinstellungen {
   start?: Umfrage;
-  /** Gesperrte Struktur: Optionen und Auswahlmodus fest, Sichtbarkeit nur noch verdeckter. */
+  /** Gesperrte Struktur: Optionen fest, Sichtbarkeit nur noch verdeckter. Der Auswahlmodus bleibt änderbar. */
   gesperrt: boolean;
   absendenText: string;
   /** Liefert Fehler zurück oder null bei Erfolg. */
@@ -41,11 +41,15 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
     beschreibung: feldId("beschreibung"),
     optionen: feldId("optionen"),
     faellig: feldId("faellig"),
+    modus: feldId("modus"),
+    sicht: feldId("sicht"),
   };
   const fehlerEl: Record<keyof Fehler, HTMLElement> = {
     titel: h("p", { class: "fehler", id: ids.titel + "-f", hidden: true }),
     beschreibung: h("p", { class: "fehler", id: ids.beschreibung + "-f", hidden: true }),
     optionen: h("p", { class: "fehler", id: ids.optionen + "-f", hidden: true }),
+    auswahlmodus: h("p", { class: "fehler", id: ids.modus + "-f", hidden: true }),
+    sichtbarkeit: h("p", { class: "fehler", id: ids.sicht + "-f", hidden: true }),
     faelligAm: h("p", { class: "fehler", id: ids.faellig + "-f", hidden: true }),
   };
 
@@ -123,9 +127,9 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
   // Auswahlmodus und Sichtbarkeit
   const name = feldId("f");
   const modus = (wert: Auswahlmodus, text: string, hilfe: string) =>
-    h("label", { class: "wahl" + (e.gesperrt ? " gesperrt" : "") },
+    h("label", { class: "wahl" },
       h("input", {
-        type: "radio", name: name + "-modus", value: wert, disabled: e.gesperrt,
+        type: "radio", name: name + "-modus", value: wert, "aria-describedby": ids.modus + "-f",
         checked: (start?.auswahlmodus ?? "einzel") === wert,
       }),
       h("span", null, text, h("small", null, hilfe)));
@@ -134,6 +138,7 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
     h("label", { class: "wahl" + (nurVerdeckt && wert === "offen" ? " gesperrt" : "") },
       h("input", {
         type: "radio", name: name + "-sicht", value: wert, disabled: nurVerdeckt && wert === "offen",
+        "aria-describedby": ids.sicht + "-f",
         checked: (start?.sichtbarkeit ?? "offen") === wert,
       }),
       h("span", null, text, h("small", null, hilfe)));
@@ -169,7 +174,7 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
     h("fieldset", { class: "feld" },
       h("legend", null, "Optionen"),
       h("span", { class: "hilfe" }, e.gesperrt
-        ? "Es gibt bereits Stimmen. Optionen und Auswahlmodus sind deshalb fest."
+        ? "Es gibt bereits Stimmen. Die Optionen sind deshalb fest."
         : `Mindestens ${GRENZEN.optionenMin}, in der Reihenfolge, in der sie angezeigt werden.`),
       optionsliste,
       e.gesperrt ? null : hinzuKnopf,
@@ -177,12 +182,16 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
     h("fieldset", { class: "feld" },
       h("legend", null, "Auswahlmodus"),
       modus("einzel", "Einzelauswahl", "Jeder Teilnehmer wählt genau eine Option."),
-      modus("mehrfach", "Mehrfachauswahl", "Jeder Teilnehmer wählt beliebig viele Optionen.")),
+      modus("mehrfach", "Mehrfachauswahl", "Jeder Teilnehmer wählt beliebig viele Optionen."),
+      e.gesperrt ? h("span", { class: "hilfe" },
+        "Der Auswahlmodus bleibt änderbar. Zur Einzelauswahl wechseln geht nur, solange niemand mehrere Optionen gewählt hat.") : null,
+      fehlerEl.auswahlmodus),
     h("fieldset", { class: "feld" },
       h("legend", null, "Sichtbarkeit"),
       nurVerdeckt ? h("span", { class: "hilfe" }, "Nach der ersten Stimme kann eine verdeckte Umfrage nicht mehr offen werden.") : null,
       sicht("offen", "Offen", "Alle sehen das Zwischenergebnis und wer welche Option gewählt hat."),
-      sicht("verdeckt", "Verdeckt", "Teilnehmer sehen nur die Summen. Du als Ersteller siehst alles.")),
+      sicht("verdeckt", "Verdeckt", "Teilnehmer sehen nur die Summen. Du als Ersteller siehst alles."),
+      fehlerEl.sichtbarkeit),
     h("fieldset", { class: "feld" },
       h("legend", null, "Fälligkeitsdatum"),
       h("label", { class: "wahl" }, mitDatum, h("span", null, "Umfrage endet automatisch",
@@ -208,7 +217,10 @@ export function umfrageFormular(e: FormularEinstellungen): HTMLFormElement {
   function fehlerZeigen(f: Fehler): void {
     const felder: [keyof Fehler, HTMLElement][] = [
       ["titel", titel], ["beschreibung", beschreibung],
-      ["optionen", optionsliste.querySelector("input") ?? optionsliste], ["faelligAm", datum],
+      ["optionen", optionsliste.querySelector("input") ?? optionsliste],
+      ["auswahlmodus", formular.querySelector<HTMLElement>(`input[name="${name}-modus"]:checked`) ?? formular],
+      ["sichtbarkeit", formular.querySelector<HTMLElement>(`input[name="${name}-sicht"]:checked`) ?? formular],
+      ["faelligAm", datum],
     ];
     let erstes: HTMLElement | null = null;
     for (const [feld, eingabe] of felder) {

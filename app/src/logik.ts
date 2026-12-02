@@ -74,7 +74,7 @@ export function zustand(u: Pick<Umfrage, "beendetAm" | "faelligAm">, jetzt: Date
 // ---------------------------------------------------------------------------
 // Validierung
 
-export type Feld = "titel" | "beschreibung" | "optionen" | "faelligAm";
+export type Feld = "titel" | "beschreibung" | "optionen" | "auswahlmodus" | "sichtbarkeit" | "faelligAm";
 export type Fehler = Partial<Record<Feld, string>>;
 
 export interface Entwurf {
@@ -144,25 +144,35 @@ function gleicheOptionen(a: Option[], b: Option[]): boolean {
 }
 
 /**
- * Prüft die gesperrte Struktur. Liefert eine Liste von Verstößen (leer = erlaubt).
+ * Prüft Änderungen des Erstellers an einer Umfrage mit vorhandenen Stimmen.
+ * - Optionen sind ab der ersten Stimme fest (gesperrte Struktur).
+ * - Der Auswahlmodus bleibt änderbar. Einzel → mehrfach geht immer; mehrfach → einzel nur,
+ *   solange keine Stimme mehr als eine Option enthält, sonst würden Stimmen ungültig.
+ * - Die Sichtbarkeit darf nach der ersten Stimme nur von offen auf verdeckt wechseln.
+ * Liefert Fehler je Feld (leer = erlaubt).
  */
 export function erlaubteAenderungen(
   alt: Pick<Umfrage, "optionen" | "auswahlmodus" | "sichtbarkeit">,
   neu: Pick<Umfrage, "optionen" | "auswahlmodus" | "sichtbarkeit">,
-  hatStimmen: boolean,
-): string[] {
-  if (!hatStimmen) return [];
-  const verstoesse: string[] = [];
+  stimmen: { optionen: string[] }[],
+): Fehler {
+  const fehler: Fehler = {};
+  if (stimmen.length === 0) return fehler;
   if (!gleicheOptionen(alt.optionen, neu.optionen)) {
-    verstoesse.push("Optionen können nach der ersten Stimme nicht mehr geändert werden.");
+    fehler.optionen = "Optionen können nach der ersten Stimme nicht mehr geändert werden.";
   }
-  if (alt.auswahlmodus !== neu.auswahlmodus) {
-    verstoesse.push("Der Auswahlmodus kann nach der ersten Stimme nicht mehr geändert werden.");
+  if (alt.auswahlmodus === "mehrfach" && neu.auswahlmodus === "einzel") {
+    const mehrere = stimmen.filter((s) => s.optionen.length > 1).length;
+    if (mehrere > 0) {
+      fehler.auswahlmodus = mehrere === 1
+        ? "Eine Person hat mehrere Optionen gewählt. Ein Wechsel zur Einzelauswahl würde diese Stimme ungültig machen."
+        : `${mehrere} Personen haben mehrere Optionen gewählt. Ein Wechsel zur Einzelauswahl würde diese Stimmen ungültig machen.`;
+    }
   }
   if (alt.sichtbarkeit === "verdeckt" && neu.sichtbarkeit === "offen") {
-    verstoesse.push("Nach der ersten Stimme kann eine verdeckte Umfrage nicht mehr offen werden.");
+    fehler.sichtbarkeit = "Nach der ersten Stimme kann eine verdeckte Umfrage nicht mehr offen werden.";
   }
-  return verstoesse;
+  return fehler;
 }
 
 /** Wieder öffnen verlangt ein Fälligkeitsdatum in der Zukunft oder keines. */

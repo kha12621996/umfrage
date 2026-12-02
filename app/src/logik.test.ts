@@ -101,24 +101,36 @@ describe("validiereUmfrage", () => {
   });
 });
 
-describe("erlaubteAenderungen (gesperrte Struktur)", () => {
+describe("erlaubteAenderungen", () => {
   const alt = umfrage();
+  const einzelStimme = [{ optionen: ["o1"] }];
   test("ohne Stimmen ist alles erlaubt", () => {
     const neu = umfrage({ auswahlmodus: "mehrfach", sichtbarkeit: "verdeckt", optionen: [{ id: "o1", text: "X" }, { id: "o9", text: "Y" }] });
-    assert.deepEqual(erlaubteAenderungen(alt, neu, false), []);
+    assert.deepEqual(erlaubteAenderungen(alt, neu, []), {});
   });
-  test("mit Stimmen: Optionen und Auswahlmodus gesperrt", () => {
+  test("mit Stimmen: Optionen gesperrt", () => {
     const umbenannt = umfrage({ optionen: [{ id: "o1", text: "Do" }, ...alt.optionen.slice(1)] });
-    assert.equal(erlaubteAenderungen(alt, umbenannt, true).length, 1);
-    assert.equal(erlaubteAenderungen(alt, umfrage({ auswahlmodus: "mehrfach" }), true).length, 1);
+    assert.ok(erlaubteAenderungen(alt, umbenannt, einzelStimme).optionen);
+  });
+  test("mit Stimmen: einzel → mehrfach erlaubt", () => {
+    assert.deepEqual(erlaubteAenderungen(alt, umfrage({ auswahlmodus: "mehrfach" }), einzelStimme), {});
+  });
+  test("mit Stimmen: mehrfach → einzel erlaubt, solange jede Stimme nur eine Option hat", () => {
+    const mehrfach = umfrage({ auswahlmodus: "mehrfach" });
+    assert.deepEqual(erlaubteAenderungen(mehrfach, umfrage(), [{ optionen: ["o1"] }, { optionen: ["o2"] }]), {});
+  });
+  test("mit Stimmen: mehrfach → einzel verboten, wenn eine Stimme mehrere Optionen hat", () => {
+    const mehrfach = umfrage({ auswahlmodus: "mehrfach" });
+    const f = erlaubteAenderungen(mehrfach, umfrage(), [{ optionen: ["o1", "o2"] }, { optionen: ["o3"] }]);
+    assert.match(f.auswahlmodus ?? "", /Eine Person/);
   });
   test("mit Stimmen: offen → verdeckt erlaubt, verdeckt → offen nicht", () => {
-    assert.deepEqual(erlaubteAenderungen(alt, umfrage({ sichtbarkeit: "verdeckt" }), true), []);
+    assert.deepEqual(erlaubteAenderungen(alt, umfrage({ sichtbarkeit: "verdeckt" }), einzelStimme), {});
     const verdeckt = umfrage({ sichtbarkeit: "verdeckt" });
-    assert.equal(erlaubteAenderungen(verdeckt, umfrage({ sichtbarkeit: "offen" }), true).length, 1);
+    assert.ok(erlaubteAenderungen(verdeckt, umfrage({ sichtbarkeit: "offen" }), einzelStimme).sichtbarkeit);
   });
   test("Titel und Fälligkeitsdatum bleiben änderbar", () => {
-    assert.deepEqual(erlaubteAenderungen(alt, umfrage({ titel: "Neu", faelligAm: "2027-01-01T00:00:00Z" }), true), []);
+    assert.deepEqual(erlaubteAenderungen(alt, umfrage({ titel: "Neu", faelligAm: "2027-01-01T00:00:00Z" }), einzelStimme), {});
   });
 });
 

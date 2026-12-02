@@ -65,5 +65,5 @@ Zustand einer Umfrage. Nur in einer laufenden Umfrage können Stimmen abgegeben 
 _Vermeiden_: offen/geschlossen (kollidiert mit der Sichtbarkeit „offen“), aktiv/inaktiv
 
 **Gesperrte Struktur**:
-Sobald eine Umfrage mindestens eine Stimme hat, können Optionen und Auswahlmodus nicht mehr geändert werden und die Sichtbarkeit nur noch verdeckter werden; Titel, Beschreibung und Fälligkeitsdatum bleiben änderbar.
+Sobald eine Umfrage mindestens eine Stimme hat, können die Optionen nicht mehr geändert werden und die Sichtbarkeit nur noch verdeckter werden. Titel, Beschreibung, Fälligkeitsdatum und Auswahlmodus bleiben änderbar; der Wechsel von Mehrfach- zu Einzelauswahl ist nur erlaubt, solange keine Stimme mehr als eine Option enthält.
 _Vermeiden_: Schreibschutz, Freeze
