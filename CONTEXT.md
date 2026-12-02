@@ -11,7 +11,7 @@ Eine Frage mit einer festen Liste von Optionen, über die Teilnehmer abstimmen.
 _Vermeiden_: Abstimmung, Poll, Event-Check
 
 **Ersteller**:
-Die Person, die eine Umfrage angelegt hat und sie verwaltet.
+Die eine Person, die eine Umfrage angelegt hat und sie allein verwaltet; jeder Teilnehmer kann Ersteller eigener Umfragen werden, und der Ersteller kann in seiner Umfrage selbst abstimmen.
 _Vermeiden_: Admin, Besitzer, Organisator
 
 **Teilnehmer**:
@@ -19,8 +19,12 @@ Eine Person aus der FISP-Organisation, die über den Umfragelink an einer Umfrag
 _Vermeiden_: Nutzer, Kollege, Wähler
 
 **Umfragelink**:
-Der generierte Link, über den eine Umfrage geteilt wird (z. B. in Microsoft Teams) und den jeder Teilnehmer zum Abstimmen öffnet.
+Der generierte Link, über den eine Umfrage geteilt wird (z. B. in Microsoft Teams) und den jeder Teilnehmer zum Abstimmen öffnet. Er ist der einzige Weg zu einer fremden Umfrage; eine Liste aller Umfragen gibt es nicht.
 _Vermeiden_: Einladung, URL
+
+**Meine Umfragen**:
+Die Umfragen, die eine Person erstellt oder an denen sie mit einer Stimme teilgenommen hat.
+_Vermeiden_: Dashboard, Übersicht, alle Umfragen
 
 ### Optionen und Stimmen
 
@@ -43,7 +47,7 @@ Die Anzahl der Stimmen je Option, solange die Umfrage läuft.
 _Vermeiden_: Statistik, Auswertung
 
 **Sichtbarkeit**:
-Legt fest, was Teilnehmer vom Abstimmverhalten der anderen sehen: **offen** (Zwischenergebnis und wer welche Option gewählt hat) oder **verdeckt** (nur das Zwischenergebnis, weder Namen noch wer überhaupt abgestimmt hat). Der Ersteller sieht immer alles. Nach der ersten Stimme darf die Sichtbarkeit nur noch von offen auf verdeckt wechseln.
+Legt fest, was Teilnehmer vom Abstimmverhalten der anderen sehen: **offen** (Zwischenergebnis und wer welche Option gewählt hat) oder **verdeckt** (nur das Zwischenergebnis, weder Namen noch wer überhaupt abgestimmt hat). Der Ersteller sieht immer alles, und Teilnehmer einer verdeckten Umfrage werden darauf hingewiesen. Nach der ersten Stimme darf die Sichtbarkeit nur noch von offen auf verdeckt wechseln.
 _Vermeiden_: öffentlich/privat, anonym (verdeckt ist nicht anonym: der Ersteller sieht die Namen)
 
 ### Lebenszyklus
@@ -53,7 +57,7 @@ Optionaler Zeitpunkt, zu dem eine Umfrage automatisch endet. Fehlt es, läuft di
 _Vermeiden_: Deadline, Ablaufdatum, Frist
 
 **Laufend / Beendet**:
-Zustand einer Umfrage. Nur in einer laufenden Umfrage können Stimmen abgegeben oder geändert werden. Der Ersteller kann eine Umfrage jederzeit beenden und eine beendete Umfrage wieder öffnen.
+Zustand einer Umfrage. Nur in einer laufenden Umfrage können Stimmen abgegeben oder geändert werden. Der Ersteller kann eine Umfrage jederzeit beenden, eine beendete Umfrage wieder öffnen oder sie samt allen Stimmen löschen.
 _Vermeiden_: offen/geschlossen (kollidiert mit der Sichtbarkeit „offen“), aktiv/inaktiv
 
 **Gesperrte Struktur**:
