@@ -79,13 +79,10 @@ export function istLokal(): boolean {
   return location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
 }
 
-/** Fähigkeiten laden. Lokal ohne Artefakt-Laufzeit wird die Demo-Ablage genutzt. */
+/** Fähigkeiten laden. Ohne Artefakt-Laufzeit (Anmeldung) wird die Demo-Ablage im Browser genutzt. */
 export async function ladePlattform(): Promise<Plattform> {
   const laufzeit = window.claude;
-  if (!laufzeit) {
-    if (istLokal()) return demoPlattform();
-    return { db: null, user: null, demo: false };
-  }
+  if (!laufzeit) return demoPlattform();
   const [db, user] = await Promise.all([
     laufzeit.use("db").catch(() => null),
     laufzeit.use("user").catch(() => null),
