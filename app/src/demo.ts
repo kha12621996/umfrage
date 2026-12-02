@@ -19,7 +19,59 @@ const NAMEN: Record<string, string> = {
   bernd: "Bernd Schulz",
   clara: "Clara Wagner",
   dieter: "Dieter Krause",
+  lena: "Lena Hoff",
+  max: "Max Brandt",
+  sofia: "Sofia Keller",
+  jonas: "Jonas Weber",
+  mia: "Mia Schneider",
+  paul: "Paul Fischer",
+  emma: "Emma Richter",
+  ben: "Ben Wolf",
+  lea: "Lea Kraus",
+  tim: "Tim Vogel",
 };
+
+/** Beispielumfrage (über `?beispiel=1`): Anna hat sie angelegt, zehn Testnutzer haben abgestimmt. */
+const BEISPIEL_UMFRAGE = "beispiel01";
+const BEISPIEL_AUSWAHL: Record<string, string[]> = {
+  lena: ["o1"],
+  max: ["o1"],
+  sofia: ["o2"],
+  jonas: ["o1"],
+  mia: ["o3"],
+  paul: ["o2"],
+  emma: ["o4"],
+  ben: ["o1"],
+  lea: ["o3"],
+  tim: ["o2"],
+};
+
+function beispielDaten(d: Daten): void {
+  const jetzt = new Date().toISOString();
+  const schluessel = `anna~${BEISPIEL_UMFRAGE}`;
+  d[`umfragen/anna/liste/${BEISPIEL_UMFRAGE}`] = {
+    titel: "Sommerfest 2027: Wo feiern wir?",
+    beschreibung: "Bitte wähle die Location für das Sommerfest. Das Ergebnis geht an die Eventplanung.",
+    optionen: [
+      { id: "o1", text: "Rooftop-Bar" },
+      { id: "o2", text: "Seeufer-Grillen" },
+      { id: "o3", text: "Kletterhalle" },
+      { id: "o4", text: "Escape Room" },
+    ],
+    auswahlmodus: "einzel",
+    sichtbarkeit: "offen",
+    faelligAm: "2026-12-20T22:59:00.000Z",
+    beendetAm: null,
+    erstelltAm: jetzt,
+    geaendertAm: jetzt,
+  };
+  for (const [id, optionen] of Object.entries(BEISPIEL_AUSWAHL)) {
+    d[`stimmen/${id}`] = {
+      umfragen: [schluessel],
+      auswahl: { [schluessel]: { optionen, geaendertAm: jetzt } },
+    };
+  }
+}
 
 type Daten = Record<string, Record<string, unknown>>;
 
@@ -117,8 +169,10 @@ function sammlung(pfad: string): SammlungRef {
 }
 
 export function demoPlattform(): Plattform {
-  const ich = new URLSearchParams(location.search).get("als") ?? "anna";
-  const rolle = new URLSearchParams(location.search).get("rolle");
+  const suche = new URLSearchParams(location.search);
+  const ich = suche.get("als") ?? "anna";
+  const rolle = suche.get("rolle");
+  if (suche.get("beispiel") === "1") void schreiben(beispielDaten);
   const db: Db = { doc: dokRef, collection: sammlung };
   const user: Benutzer = {
     id: () => Promise.resolve(ich),

@@ -26,7 +26,7 @@ npm run check      # Typprüfung, Tests, Build
 python3 -m http.server 8765 -d dist
 ```
 
-Lokal unter `http://localhost:8765/` läuft die Demo-Ablage. `?als=bernd` simuliert eine andere Person, `?rolle=viewer` eine Person ohne Schreibrecht.
+Lokal unter `http://localhost:8765/` läuft die Demo-Ablage. `?als=bernd` simuliert eine andere Person, `?rolle=viewer` eine Person ohne Schreibrecht. `?beispiel=1` legt eine Beispielumfrage „Sommerfest 2027“ an, in der Anna angelegt hat und zehn Testnutzer abgestimmt haben.
 
 ## Veröffentlichen
 
