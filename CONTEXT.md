@@ -1,0 +1,61 @@
+# Umfrageplanung
+
+Webanwendung, mit der Mitarbeitende der FISP Umfragen zur Planung interner Events anlegen, per Link teilen und gemeinsam auswerten.
+
+## Sprache
+
+### Umfrage und Beteiligte
+
+**Umfrage**:
+Eine Frage mit einer festen Liste von Optionen, über die Teilnehmer abstimmen.
+_Vermeiden_: Abstimmung, Poll, Event-Check
+
+**Ersteller**:
+Die Person, die eine Umfrage angelegt hat und sie verwaltet.
+_Vermeiden_: Admin, Besitzer, Organisator
+
+**Teilnehmer**:
+Eine Person, die über den Umfragelink an einer Umfrage teilnimmt und sich dabei mit einem selbst eingegebenen Namen ausweist.
+_Vermeiden_: Nutzer, Kollege, Wähler
+
+**Umfragelink**:
+Der generierte Link, über den eine Umfrage geteilt wird (z. B. in Microsoft Teams) und den jeder Teilnehmer zum Abstimmen öffnet.
+_Vermeiden_: Einladung, URL
+
+### Optionen und Stimmen
+
+**Option**:
+Eine der vorgegebenen Antwortmöglichkeiten einer Umfrage; zunächst immer ein Freitext.
+_Vermeiden_: Antwort, Auswahl, Choice
+
+**Stimme**:
+Die aktuelle Auswahl eines Teilnehmers in einer Umfrage: eine oder mehrere Optionen, je nach Auswahlmodus. Ein Teilnehmer hat pro Umfrage genau eine Stimme, die er bis zum Ende ändern kann.
+_Vermeiden_: Vote, Antwort, Abgabe
+
+**Auswahlmodus**:
+Legt fest, ob eine Stimme genau eine Option (**Einzelauswahl**) oder beliebig viele Optionen (**Mehrfachauswahl**) enthalten darf.
+_Vermeiden_: Single-Choice/Multiple-Choice als Fachbegriff, Typ
+
+### Sichtbarkeit und Ergebnis
+
+**Zwischenergebnis**:
+Die Anzahl der Stimmen je Option, solange die Umfrage läuft.
+_Vermeiden_: Statistik, Auswertung
+
+**Sichtbarkeit**:
+Legt fest, was Teilnehmer vom Abstimmverhalten der anderen sehen: **offen** (Zwischenergebnis und wer welche Option gewählt hat) oder **verdeckt** (nur das Zwischenergebnis, keine Namen). Der Ersteller sieht immer alles.
+_Vermeiden_: öffentlich/privat, anonym (verdeckt ist nicht anonym: der Ersteller sieht die Namen)
+
+### Lebenszyklus
+
+**Fälligkeitsdatum**:
+Optionaler Zeitpunkt, zu dem eine Umfrage automatisch endet. Fehlt es, läuft die Umfrage, bis der Ersteller sie beendet.
+_Vermeiden_: Deadline, Ablaufdatum, Frist
+
+**Laufend / Beendet**:
+Zustand einer Umfrage. Nur in einer laufenden Umfrage können Stimmen abgegeben oder geändert werden. Der Ersteller kann eine Umfrage jederzeit beenden und eine beendete Umfrage wieder öffnen.
+_Vermeiden_: offen/geschlossen (kollidiert mit der Sichtbarkeit „offen“), aktiv/inaktiv
+
+**Gesperrte Struktur**:
+Sobald eine Umfrage mindestens eine Stimme hat, können Optionen und Auswahlmodus nicht mehr geändert werden; Titel, Beschreibung und Fälligkeitsdatum bleiben änderbar.
+_Vermeiden_: Schreibschutz, Freeze
